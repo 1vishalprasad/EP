@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP Loop — Methodology (v2)</title>
+<style>
+  body{background:#0A0F0C;color:#F5F1E8;font-family:system-ui,sans-serif;max-width:780px;margin:0 auto;padding:48px 24px;line-height:1.65;}
+  h1,h2{color:#E8B84B;margin-top:28px;} a{color:#3FE58A;} table{width:100%;border-collapse:collapse;margin:14px 0;}
+  th,td{border:1px solid #26302A;padding:8px 12px;text-align:left;} th{background:#141B17;}
+</style>
+</head>
+<body>
+  <p><a href="index.html">← Back to EP Loop</a></p>
+  <h1>EP Loop — Methodology (v2)</h1>
+  <p>Scans every NSE equity (EQ series) after each trading day using NSE's official CM-UDiFF bhavcopy.</p>
+  <h2>1. NEW EP Rules</h2>
+  <table><tr><th>Condition</th><th>Rule</th></tr>
+    <tr><td>Price move</td><td>Close ≥ +4% vs previous close</td></tr>
+    <tr><td>Volume</td><td>≥ 5× median volume of previous 50 sessions</td></tr>
+    <tr><td>Close strength</td><td>Close in top 60% of day's High–Low range</td></tr>
+    <tr><td>Liquidity</td><td>Traded value &gt; ₹50 crore</td></tr>
+    <tr><td>Minimum price</td><td>Close &gt; ₹100</td></tr>
+  </table>
+  <h2>2. Anchor Exit Rules</h2>
+  <p><b>Failed:</b> Any session closes below the pre-anchor close.<br><b>Expired:</b> 50 sessions pass with no Persistent EP (counter resets at each Persistent EP).</p>
+  <h2>3. Persistent &amp; Sustained EPs</h2>
+  <p><b>Persistent EP:</b> Close ≥ +3%, Close &gt; NEW EP close, Traded value &gt; ₹20 crore. Resets 50-session clock.<br>
+  <b>Sustained EP:</b> +1% ≤ Close &lt; +3%, Close &gt; NEW EP close, Traded value &gt; ₹10 crore. Does not reset clock.</p>
+  <h2>4. Track Record (Zero Look-Ahead)</h2>
+  <p>Grouped at 5, 10, 15, and 20 sessions after NEW EP. Forward excess returns (+5d, +10d, +20d, +30d) vs Nifty 500 and NIFTY MIDSML 400 are measured strictly from the end of each window.</p>
+</body>
+</html>
